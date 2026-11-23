@@ -164,5 +164,6 @@ int main() {
     // Trucco: anche con "string" puoi prendere una singola lettera usando [ ]
     cout << "La prima lettera del tuo nome e': " << nome2[0] << endl;
 
+	//aggiunto commento di prova per commit con Cuellar e Malabuyoc 
     return 0;
 }
