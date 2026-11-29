@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="BubbleSort"/>
+        <attribute name="authors" value="Laboratorio C++"/>
+        <attribute name="about" value="Algoritmo di ordinamento BubbleSort"/>
+        <attribute name="saved" value="2026-11-29 10:45:00 "/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="DIMENSIONE" type="Integer" array="False" size=""/>
+            <assign variable="DIMENSIONE" expression="6"/>
+            <declare name="numeri" type="Integer" array="True" size="DIMENSIONE"/>
+            <assign variable="numeri[0]" expression="42"/>
+            <assign variable="numeri[1]" expression="15"/>
+            <assign variable="numeri[2]" expression="8"/>
+            <assign variable="numeri[3]" expression="23"/>
+            <assign variable="numeri[4]" expression="4"/>
+            <assign variable="numeri[5]" expression="16"/>
+            <declare name="passaggio" type="Integer" array="False" size=""/>
+            <declare name="posizione" type="Integer" array="False" size=""/>
+            <declare name="numeroCorrente" type="Integer" array="False" size=""/>
+            <declare name="numeroSuccessivo" type="Integer" array="False" size=""/>
+            <declare name="valoreTemporaneo" type="Integer" array="False" size=""/>
+            <for variable="passaggio" start="0" end="DIMENSIONE - 2" direction="inc" step="1">
+                <for variable="posizione" start="0" end="DIMENSIONE - 2 - passaggio" direction="inc" step="1">
+                    <assign variable="numeroCorrente" expression="numeri[posizione]"/>
+                    <assign variable="numeroSuccessivo" expression="numeri[posizione + 1]"/>
+                    <if expression="numeroCorrente &gt; numeroSuccessivo">
+                        <then>
+                            <assign variable="valoreTemporaneo" expression="numeri[posizione]"/>
+                            <assign variable="numeri[posizione]" expression="numeri[posizione + 1]"/>
+                            <assign variable="numeri[posizione + 1]" expression="valoreTemporaneo"/>
+                        </then>
+                        <else/>
+                    </if>
+                </for>
+            </for>
+            <declare name="indice" type="Integer" array="False" size=""/>
+            <for variable="indice" start="0" end="DIMENSIONE - 1" direction="inc" step="1">
+                <output expression="numeri[indice]" newline="True"/>
+            </for>
+        </body>
+    </function>
+</flowgorithm>

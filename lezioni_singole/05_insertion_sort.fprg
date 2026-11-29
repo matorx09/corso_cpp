@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="InsertionSort"/>
+        <attribute name="authors" value="Laboratorio C++"/>
+        <attribute name="about" value="Algoritmo di ordinamento InsertionSort"/>
+        <attribute name="saved" value="2026-11-29 10:45:00 "/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="DIMENSIONE" type="Integer" array="False" size=""/>
+            <assign variable="DIMENSIONE" expression="6"/>
+            <declare name="numeri" type="Integer" array="True" size="DIMENSIONE"/>
+            <assign variable="numeri[0]" expression="42"/>
+            <assign variable="numeri[1]" expression="15"/>
+            <assign variable="numeri[2]" expression="8"/>
+            <assign variable="numeri[3]" expression="23"/>
+            <assign variable="numeri[4]" expression="4"/>
+            <assign variable="numeri[5]" expression="16"/>
+            <declare name="posizioneCarta" type="Integer" array="False" size=""/>
+            <declare name="cartaDaInserire" type="Integer" array="False" size=""/>
+            <declare name="posizioneSinistra" type="Integer" array="False" size=""/>
+            <for variable="posizioneCarta" start="1" end="DIMENSIONE - 1" direction="inc" step="1">
+                <assign variable="cartaDaInserire" expression="numeri[posizioneCarta]"/>
+                <assign variable="posizioneSinistra" expression="posizioneCarta - 1"/>
+                <while expression="posizioneSinistra &gt;= 0 &amp;&amp; numeri[posizioneSinistra] &gt; cartaDaInserire">
+                    <assign variable="numeri[posizioneSinistra + 1]" expression="numeri[posizioneSinistra]"/>
+                    <assign variable="posizioneSinistra" expression="posizioneSinistra - 1"/>
+                </while>
+                <assign variable="numeri[posizioneSinistra + 1]" expression="cartaDaInserire"/>
+            </for>
+            <declare name="indice" type="Integer" array="False" size=""/>
+            <for variable="indice" start="0" end="DIMENSIONE - 1" direction="inc" step="1">
+                <output expression="numeri[indice]" newline="True"/>
+            </for>
+        </body>
+    </function>
+</flowgorithm>
